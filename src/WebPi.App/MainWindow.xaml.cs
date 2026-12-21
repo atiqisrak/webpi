@@ -19,7 +19,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(AppTitleBar);
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
 
-        var icon = Path.Combine(AppContext.BaseDirectory, "Assets", "WebPi.ico");
+        var icon = Path.Combine(AppContext.BaseDirectory, "Assets", "Contwist.ico");
         if (File.Exists(icon))
         {
             AppWindow.SetIcon(icon);

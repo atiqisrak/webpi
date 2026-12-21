@@ -10,16 +10,17 @@
             </ResourceDictionary.MergedDictionaries>
 
 
-            <!-- Brand accent: lilac / purple (used by accent buttons, toggles, sliders, selection) -->
-            <Color x:Key="SystemAccentColor">#6B3DF0</Color>
-            <Color x:Key="SystemAccentColorLight1">#8B63F5</Color>
-            <Color x:Key="SystemAccentColorLight2">#A98BF8</Color>
-            <Color x:Key="SystemAccentColorLight3">#C7B3FB</Color>
-            <Color x:Key="SystemAccentColorDark1">#6B3DF0</Color>
-            <Color x:Key="SystemAccentColorDark2">#5A2FD4</Color>
-            <Color x:Key="SystemAccentColorDark3">#4A25B3</Color>
+            <!-- Brand accent: Contwist lime & gray. Fills (buttons, toggles, sliders) are ink in Light and lime in Dark. -->
+            <Color x:Key="SystemAccentColor">#111111</Color>
+            <Color x:Key="SystemAccentColorLight1">#B8F233</Color>
+            <Color x:Key="SystemAccentColorLight2">#B8F233</Color>
+            <Color x:Key="SystemAccentColorLight3">#E9F7BD</Color>
+            <Color x:Key="SystemAccentColorDark1">#111111</Color>
+            <Color x:Key="SystemAccentColorDark2">#2A2A27</Color>
+            <Color x:Key="SystemAccentColorDark3">#3D3D38</Color>
 
-
+            <!-- Lime, used for progress fills and highlights (never for text on light surfaces) -->
+            <SolidColorBrush x:Key="WebPiLimeBrush" Color="#B8F233" />
 
             <!-- Section label used in the options panel -->
             <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
@@ -54,27 +55,27 @@
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <SolidColorBrush x:Key="WebPiCanvasBrush" Color="#DCD9F5" />
-                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#F6F5FE" />
+                    <SolidColorBrush x:Key="WebPiCanvasBrush" Color="#E3E2DB" />
+                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#F3F2EE" />
                     <SolidColorBrush x:Key="WebPiCardBrush" Color="#FFFFFF" />
-                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#ECE8FB" />
-                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#BDB1F5" />
-                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#F1EDFF" />
-                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#6B3DF0" />
-                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#6F6B8A" />
+                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#E4E4DD" />
+                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#B9B9AE" />
+                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#E9F7BD" />
+                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#111111" />
+                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#55534C" />
                     <SolidColorBrush x:Key="WebPiAmberBackgroundBrush" Color="#FFF0D9" />
                     <SolidColorBrush x:Key="WebPiAmberTextBrush" Color="#A65B00" />
                     <SolidColorBrush x:Key="WebPiGreenTextBrush" Color="#1D6F3B" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="WebPiCanvasBrush" Color="Transparent" />
-                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#1F1E27" />
-                    <SolidColorBrush x:Key="WebPiCardBrush" Color="#2A2933" />
-                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#37354A" />
-                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#544C80" />
-                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#33294F" />
-                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#B69CFF" />
-                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#A9A5BE" />
+                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#1C1C1A" />
+                    <SolidColorBrush x:Key="WebPiCardBrush" Color="#262624" />
+                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#363633" />
+                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#55554E" />
+                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#2F3A14" />
+                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#B8F233" />
+                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#A9A9A0" />
                     <SolidColorBrush x:Key="WebPiAmberBackgroundBrush" Color="#4A3A1A" />
                     <SolidColorBrush x:Key="WebPiAmberTextBrush" Color="#F2B64F" />
                     <SolidColorBrush x:Key="WebPiGreenTextBrush" Color="#7FD6A0" />

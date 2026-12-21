@@ -676,7 +676,7 @@
                 </InfoBar>
                 <StackPanel Spacing="4" Visibility="{x:Bind h:Ui.Visible(ViewModel.IsBusy), Mode=OneWay}">
                     <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" />
-                    <ProgressBar Value="{x:Bind ViewModel.ProgressValue, Mode=OneWay}" Maximum="100" />
+                    <ProgressBar Value="{x:Bind ViewModel.ProgressValue, Mode=OneWay}" Maximum="100" Foreground="{StaticResource WebPiLimeBrush}" />
                 </StackPanel>
             </StackPanel>
 

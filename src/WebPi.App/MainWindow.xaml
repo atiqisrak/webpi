@@ -22,15 +22,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Width="22" Height="22" CornerRadius="6" VerticalAlignment="Center">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                        <GradientStop Color="#6B3DF0" Offset="0" />
-                        <GradientStop Color="#8B63F5" Offset="1" />
-                    </LinearGradientBrush>
-                </Border.Background>
-                <FontIcon Glyph="&#xE8B9;" FontSize="12" Foreground="White" />
-            </Border>
+            <Image Source="ms-appx:///Assets/ContwistMark.png" Width="22" Height="22" Margin="0,0,8,0" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <TextBlock Text="Contwist" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock Text="Image Converter" Style="{StaticResource CaptionTextBlockStyle}"
