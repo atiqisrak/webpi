@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Before / after">
 
-    <Grid x:Name="Root" Padding="20,12,20,16" RowSpacing="12" Loaded="OnLoaded">
+    <Grid x:Name="Root" Padding="20,12,20,16" RowSpacing="12" Background="{ThemeResource WebPiPanelBrush}" Loaded="OnLoaded">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -24,19 +24,19 @@
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <Button Content="Fit" Click="OnFit" AutomationProperties.Name="Fit to window" />
-                <Button Content="100%" Click="OnActualSize" AutomationProperties.Name="Actual size" />
-                <Button Click="OnZoomOut" AutomationProperties.Name="Zoom out"><FontIcon Glyph="&#xE71F;" FontSize="14" /></Button>
-                <Button Click="OnZoomIn" AutomationProperties.Name="Zoom in"><FontIcon Glyph="&#xE8A3;" FontSize="14" /></Button>
+                <Button Style="{StaticResource PillButtonStyle}" Content="Fit" Click="OnFit" AutomationProperties.Name="Fit to window" />
+                <Button Style="{StaticResource PillButtonStyle}" Content="100%" Click="OnActualSize" AutomationProperties.Name="Actual size" />
+                <Button Style="{StaticResource PillButtonStyle}" Click="OnZoomOut" AutomationProperties.Name="Zoom out"><FontIcon Glyph="&#xE71F;" FontSize="14" /></Button>
+                <Button Style="{StaticResource PillButtonStyle}" Click="OnZoomIn" AutomationProperties.Name="Zoom in"><FontIcon Glyph="&#xE8A3;" FontSize="14" /></Button>
                 <TextBlock x:Name="ZoomText" Width="48" VerticalAlignment="Center" TextAlignment="Right"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Grid>
 
         <!-- Viewer: the converted image is clipped to the right of the split. -->
-        <Border Grid.Row="1" CornerRadius="8" BorderThickness="1"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+        <Border Grid.Row="1" CornerRadius="20" BorderThickness="1"
+                BorderBrush="{ThemeResource WebPiCardStrokeBrush}"
+                Background="{ThemeResource WebPiCardBrush}">
             <Grid>
                 <ScrollViewer x:Name="Viewer" ZoomMode="Enabled" MinZoomFactor="0.05" MaxZoomFactor="32"
                               HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"

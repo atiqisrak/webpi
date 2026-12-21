@@ -66,6 +66,10 @@ public sealed partial class ImageItemViewModel : ObservableObject
     [ObservableProperty]
     public partial bool HasWarning { get; set; }
 
+    /// <summary>True once alt text has been added for this image (Metadata &amp; alt text window or "fill all").</summary>
+    [ObservableProperty]
+    public partial bool HasAltText { get; set; }
+
     [ObservableProperty]
     public partial string Tooltip { get; set; }
 

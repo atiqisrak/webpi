@@ -33,7 +33,7 @@ public sealed class AppSettings
     public int ConflictMode { get; set; }
 
     /// <summary>0 = follow Windows, 1 = light, 2 = dark.</summary>
-    public int Theme { get; set; }
+    public int Theme { get; set; } = 1;
 
     public static AppSettings Load()
     {

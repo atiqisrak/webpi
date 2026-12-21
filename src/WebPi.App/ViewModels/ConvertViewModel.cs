@@ -62,6 +62,14 @@ public sealed partial class ConvertViewModel : ObservableObject
             PerFileMetadata.Remove(path);
         }
 
+        foreach (var item in Items)
+        {
+            if (string.Equals(item.Path, path, StringComparison.OrdinalIgnoreCase))
+            {
+                item.HasAltText = !string.IsNullOrWhiteSpace(edits.AltText);
+            }
+        }
+
         RequestEstimate();
     }
 
@@ -78,6 +86,7 @@ public sealed partial class ConvertViewModel : ObservableObject
             }
 
             PerFileMetadata[item.Path] = (existing ?? new MetadataEdits()) with { AltText = AltTextHints.FromFileName(item.Path) };
+            item.HasAltText = true;
             filled++;
         }
 
@@ -244,6 +253,7 @@ public sealed partial class ConvertViewModel : ObservableObject
         if (e.PropertyName is not null && s_editProperties.Contains(e.PropertyName))
         {
             OnPropertyChanged(nameof(EditSummary));
+            OnPropertyChanged(nameof(HasEdits));
             RequestEstimate();
         }
     }
@@ -283,6 +293,8 @@ public sealed partial class ConvertViewModel : ObservableObject
     public string WatermarkImageName => HasWatermarkImage ? Path.GetFileName(WatermarkImagePath) : "No image chosen";
 
     /// <summary>One-line recap shown in the Edits card header, e.g. "Resize, Crop, Watermark".</summary>
+    public bool HasEdits => EditSummary != "None";
+
     public string EditSummary
     {
         get

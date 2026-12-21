@@ -26,6 +26,22 @@ public sealed partial class ConvertPage : Page
 
     private Window Window => App.Current.MainWindow!;
 
+    // ---------- Right panel tabs ----------
+
+    private void OnPanelTabChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    {
+        // Fires during InitializeComponent, before the panels exist.
+        if (PanelFormat is null || PanelEdits is null || PanelSave is null)
+        {
+            return;
+        }
+
+        var index = sender.Items.IndexOf(sender.SelectedItem);
+        PanelFormat.Visibility = index == 0 ? Visibility.Visible : Visibility.Collapsed;
+        PanelEdits.Visibility = index == 1 ? Visibility.Visible : Visibility.Collapsed;
+        PanelSave.Visibility = index == 2 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     // ---------- Adding images ----------
 
     private async void OnAddFiles(object sender, RoutedEventArgs e) => await PickFilesAsync();
