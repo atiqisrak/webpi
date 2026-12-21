@@ -12,5 +12,5 @@ GitHub Pages, Netlify, Cloudflare Pages or Vercel (publish dir: `website`).
 Preview: `python -m http.server` inside this folder.
 
 Before launch, check: domain in `index.html` (canonical/og:url/og:image),
-`robots.txt`, `sitemap.xml` (currently `https://contwist.app/`), and the
+`robots.txt`, `sitemap.xml` (currently `https://contwist.atiqisrak.space/`), and the
 Download link (GitHub `releases/latest`).
