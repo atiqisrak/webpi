@@ -3,7 +3,7 @@
     x:Class="WebPi.App.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="WebPi Image Converter">
+    Title="Contwist Image Converter">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -32,7 +32,7 @@
                 <FontIcon Glyph="&#xE8B9;" FontSize="12" Foreground="White" />
             </Border>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <TextBlock Text="WebPi" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="Contwist" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock Text="Image Converter" Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
             </StackPanel>

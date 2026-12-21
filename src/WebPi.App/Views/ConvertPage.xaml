@@ -188,6 +188,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <!-- Thumbnail -->
@@ -253,6 +254,14 @@
                                     <FontIcon Glyph="&#xE823;" FontSize="13" Foreground="{ThemeResource WebPiAccentTextBrush}" />
                                 </Border>
                             </Grid>
+
+                            <!-- Options for this image (same menu as right-click) -->
+                            <Button Grid.Column="4" Click="OnRowMoreClick" VerticalAlignment="Center"
+                                    Background="Transparent" BorderThickness="0" CornerRadius="16" Padding="8"
+                                    AutomationProperties.Name="More actions"
+                                    ToolTipService.ToolTip="More actions: compare, metadata &amp; alt text, remove">
+                                <FontIcon Glyph="&#xE712;" FontSize="16" />
+                            </Button>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>

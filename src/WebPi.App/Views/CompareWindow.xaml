@@ -38,7 +38,7 @@
                 BorderBrush="{ThemeResource WebPiCardStrokeBrush}"
                 Background="{ThemeResource WebPiCardBrush}">
             <Grid>
-                <ScrollViewer x:Name="Viewer" ZoomMode="Enabled" MinZoomFactor="0.05" MaxZoomFactor="32"
+                <ScrollViewer x:Name="Viewer" ZoomMode="Enabled" MinZoomFactor="0.1" MaxZoomFactor="10"
                               HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                               HorizontalScrollMode="Auto" VerticalScrollMode="Auto"
                               ViewChanged="OnViewChanged" SizeChanged="OnViewerSizeChanged">

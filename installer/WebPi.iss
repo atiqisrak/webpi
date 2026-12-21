@@ -1,6 +1,6 @@
-; Inno Setup script for WebPi. Built by build.ps1 — or by hand:
+; Inno Setup script for Contwist. Built by build.ps1 — or by hand:
 ;   ISCC.exe /DAppVersion=0.1.0 installer\WebPi.iss
-; Expects the single-file release at dist\WebPi.exe.
+; Expects the single-file release at dist\Contwist.exe.
 
 #ifndef AppVersion
   #define AppVersion "0.1.0"
@@ -8,14 +8,14 @@
 
 [Setup]
 AppId={{6F3C2A7E-5B1D-4E8A-9C4F-1D2B3A4C5E6F}
-AppName=WebPi Image Converter
+AppName=Contwist Image Converter
 AppVersion={#AppVersion}
-AppPublisher=WebPi
-DefaultDirName={autopf}\WebPi
-DefaultGroupName=WebPi
-UninstallDisplayIcon={app}\WebPi.exe
+AppPublisher=Contwist
+DefaultDirName={autopf}\Contwist
+DefaultGroupName=Contwist
+UninstallDisplayIcon={app}\Contwist.exe
 OutputDir=..\dist
-OutputBaseFilename=WebPi-Setup-{#AppVersion}
+OutputBaseFilename=Contwist-Setup-{#AppVersion}
 SetupIconFile=..\src\WebPi.App\Assets\WebPi.ico
 Compression=lzma2/max
 SolidCompression=yes
@@ -31,12 +31,12 @@ PrivilegesRequiredOverridesAllowed=dialog
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\dist\WebPi.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\Contwist.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\WebPi Image Converter"; Filename: "{app}\WebPi.exe"
-Name: "{group}\Uninstall WebPi"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\WebPi Image Converter"; Filename: "{app}\WebPi.exe"; Tasks: desktopicon
+Name: "{group}\Contwist Image Converter"; Filename: "{app}\Contwist.exe"
+Name: "{group}\Uninstall Contwist"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\Contwist Image Converter"; Filename: "{app}\Contwist.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\WebPi.exe"; Description: "{cm:LaunchProgram,WebPi Image Converter}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Contwist.exe"; Description: "{cm:LaunchProgram,Contwist Image Converter}"; Flags: nowait postinstall skipifsilent

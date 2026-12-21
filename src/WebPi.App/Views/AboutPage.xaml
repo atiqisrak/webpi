@@ -19,7 +19,7 @@
                     <FontIcon Glyph="&#xE790;" />
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="Theme" />
-                        <TextBlock Text="Choose how WebPi looks" Style="{StaticResource CaptionTextBlockStyle}"
+                        <TextBlock Text="Choose how Contwist looks" Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                     <ComboBox x:Name="ThemeBox" Grid.Column="2" MinWidth="160" SelectionChanged="OnThemeChanged">
@@ -41,7 +41,7 @@
                         <TextBlock Text="100% offline" />
                         <TextBlock TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="WebPi never connects to the internet. Your images are processed on this PC only. There's no telemetry, no account and no auto-update." />
+                                   Text="Contwist never connects to the internet. Your images are processed on this PC only. There's no telemetry, no account and no auto-update." />
                     </StackPanel>
                 </Grid>
             </Border>

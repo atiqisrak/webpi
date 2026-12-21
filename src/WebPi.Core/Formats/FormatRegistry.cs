@@ -3,7 +3,7 @@ using ImageMagick;
 namespace WebPi.Core.Formats;
 
 /// <summary>
-/// The formats WebPi knows about. Read/write flags are intersected with what the
+/// The formats Contwist knows about. Read/write flags are intersected with what the
 /// bundled ImageMagick build actually supports, so the list never promises more
 /// than the engine can do.
 /// </summary>
