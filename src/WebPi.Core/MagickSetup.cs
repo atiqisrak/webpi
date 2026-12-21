@@ -10,7 +10,7 @@ public static class MagickSetup
         MagickNET.Initialize();
 
         // Keep ImageMagick's scratch files in our own folder so a crash never litters %TEMP%.
-        var temp = Path.Combine(Path.GetTempPath(), "WebPi");
+        var temp = Path.Combine(Path.GetTempPath(), "Contwist");
         Directory.CreateDirectory(temp);
         MagickNET.SetTempDirectory(temp);
 

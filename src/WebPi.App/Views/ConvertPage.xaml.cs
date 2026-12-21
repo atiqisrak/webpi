@@ -26,6 +26,38 @@ public sealed partial class ConvertPage : Page
 
     private Window Window => App.Current.MainWindow!;
 
+    // ---------- Right panel tabs ----------
+
+    private void OnPanelTabChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    {
+        // Fires during InitializeComponent, before the panels exist.
+        if (PanelFormat is null || PanelEdits is null || PanelSave is null)
+        {
+            return;
+        }
+
+        var index = sender.Items.IndexOf(sender.SelectedItem);
+        PanelFormat.Visibility = index == 0 ? Visibility.Visible : Visibility.Collapsed;
+        PanelEdits.Visibility = index == 1 ? Visibility.Visible : Visibility.Collapsed;
+        PanelSave.Visibility = index == 2 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>The "..." button on a row opens the same menu as right-clicking that image.</summary>
+    private void OnRowMoreClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ImageItemViewModel item } button
+            && ImageGrid.ContextFlyout is MenuFlyout flyout)
+        {
+            if (!ImageGrid.SelectedItems.Contains(item))
+            {
+                ImageGrid.SelectedItems.Clear();
+                ImageGrid.SelectedItems.Add(item);
+            }
+
+            flyout.ShowAt(button);
+        }
+    }
+
     // ---------- Adding images ----------
 
     private async void OnAddFiles(object sender, RoutedEventArgs e) => await PickFilesAsync();
@@ -93,7 +125,7 @@ public sealed partial class ConvertPage : Page
     /// <summary>Clipboard images (e.g. screenshots) have no file, so save them to a temp PNG first.</summary>
     private static async Task<string> SavePastedBitmapAsync(DataPackageView content)
     {
-        var folder = Path.Combine(Path.GetTempPath(), "WebPi", "Pasted");
+        var folder = Path.Combine(Path.GetTempPath(), "Contwist", "Pasted");
         Directory.CreateDirectory(folder);
         var path = Path.Combine(folder, $"Pasted {DateTime.Now:yyyy-MM-dd HHmmss}.png");
 
@@ -125,7 +157,7 @@ public sealed partial class ConvertPage : Page
         }
 
         e.AcceptedOperation = DataPackageOperation.Copy;
-        e.DragUIOverride.Caption = "Add to WebPi";
+        e.DragUIOverride.Caption = "Add to Contwist";
         e.DragUIOverride.IsGlyphVisible = false;
         DragOverlay.Visibility = Visibility.Visible;
     }

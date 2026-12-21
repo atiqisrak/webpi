@@ -1,7 +1,7 @@
-# Builds a WebPi release into dist\:
-#   dist\WebPi.exe                  single-file app, runs on any Windows 10/11 x64 PC
-#   dist\WebPi-<ver>-portable.zip   the same exe, zipped for sharing
-#   dist\WebPi-Setup-<ver>.exe      installer (only if Inno Setup 6 is installed)
+# Builds a Contwist release into dist\:
+#   dist\Contwist.exe                single-file app, runs on any Windows 10/11 x64 PC
+#   dist\Contwist-<ver>-portable.zip   the same exe, zipped for sharing
+#   dist\Contwist-Setup-<ver>.exe      installer (only if Inno Setup 6 is installed)
 #
 #   powershell -ExecutionPolicy Bypass -File build.ps1 [-SkipTests]
 
@@ -18,13 +18,13 @@ if (-not $SkipTests) {
     if ($LASTEXITCODE) { throw "Tests failed" }
 }
 
-Write-Host "Publishing WebPi $version..." -ForegroundColor Cyan
+Write-Host "Publishing Contwist $version..." -ForegroundColor Cyan
 if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
 dotnet publish src/WebPi.App/WebPi.App.csproj -c Release -p:Platform=x64 -o $dist
 if ($LASTEXITCODE) { throw "Publish failed" }
 
-$zip = Join-Path $dist "WebPi-$version-portable.zip"
-Compress-Archive -Path (Join-Path $dist 'WebPi.exe') -DestinationPath $zip -CompressionLevel Optimal
+$zip = Join-Path $dist "Contwist-$version-portable.zip"
+Compress-Archive -Path (Join-Path $dist 'Contwist.exe') -DestinationPath $zip -CompressionLevel Optimal
 
 $iscc = @(
     "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",

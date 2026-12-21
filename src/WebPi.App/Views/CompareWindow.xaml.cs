@@ -35,6 +35,7 @@ public sealed partial class CompareWindow : Window
         _options = options;
 
         InitializeComponent();
+        WindowTheme.Apply(this);
         SystemBackdrop = new MicaBackdrop();
         AppWindow.Resize(new SizeInt32(1180, 800));
         Title = $"Before / after – {Path.GetFileName(path)}";

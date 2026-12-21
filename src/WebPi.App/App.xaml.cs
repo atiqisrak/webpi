@@ -28,7 +28,7 @@ public partial class App : Application
         MainWindow = new MainWindow();
         MainWindow.Activate();
 
-        // Files passed on the command line (e.g. "Open with WebPi") go straight into the queue.
+        // Files passed on the command line (e.g. "Open with Contwist") go straight into the queue.
         var files = Environment.GetCommandLineArgs().Skip(1).Where(p => File.Exists(p) || Directory.Exists(p)).ToList();
         if (files.Count > 0)
         {

@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test engine
+        run: dotnet test --project tests/WebPi.Core.Tests/WebPi.Core.Tests.csproj -p:Platform=x64
+      - name: Build app
+        run: dotnet build src/WebPi.App/WebPi.App.csproj -p:Platform=x64 -c Release

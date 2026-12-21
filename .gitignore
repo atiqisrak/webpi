@@ -484,3 +484,7 @@ $RECYCLE.BIN/
 # Local release output and test images
 dist/
 samples/*.webp
+
+# Claude files (public repo)
+CLAUDE.md
+.claude/

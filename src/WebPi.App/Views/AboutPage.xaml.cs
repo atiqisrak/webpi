@@ -19,7 +19,7 @@ public sealed partial class AboutPage : Page
         ThemeBox.SelectedIndex = App.Current.Settings.Theme;
 
         var version = Assembly.GetExecutingAssembly().GetName().Version;
-        VersionText.Text = $"WebPi {version?.ToString(3)}";
+        VersionText.Text = $"Contwist {version?.ToString(3)}";
         EngineText.Text = $"Engine: {MagickSetup.EngineVersion}";
 
         var read = FormatRegistry.Readable.Select(f => f.DisplayName).ToList();

@@ -62,6 +62,14 @@ public sealed partial class ConvertViewModel : ObservableObject
             PerFileMetadata.Remove(path);
         }
 
+        foreach (var item in Items)
+        {
+            if (string.Equals(item.Path, path, StringComparison.OrdinalIgnoreCase))
+            {
+                item.HasAltText = !string.IsNullOrWhiteSpace(edits.AltText);
+            }
+        }
+
         RequestEstimate();
     }
 
@@ -78,6 +86,7 @@ public sealed partial class ConvertViewModel : ObservableObject
             }
 
             PerFileMetadata[item.Path] = (existing ?? new MetadataEdits()) with { AltText = AltTextHints.FromFileName(item.Path) };
+            item.HasAltText = true;
             filled++;
         }
 
@@ -244,6 +253,7 @@ public sealed partial class ConvertViewModel : ObservableObject
         if (e.PropertyName is not null && s_editProperties.Contains(e.PropertyName))
         {
             OnPropertyChanged(nameof(EditSummary));
+            OnPropertyChanged(nameof(HasEdits));
             RequestEstimate();
         }
     }
@@ -283,6 +293,8 @@ public sealed partial class ConvertViewModel : ObservableObject
     public string WatermarkImageName => HasWatermarkImage ? Path.GetFileName(WatermarkImagePath) : "No image chosen";
 
     /// <summary>One-line recap shown in the Edits card header, e.g. "Resize, Crop, Watermark".</summary>
+    public bool HasEdits => EditSummary != "None";
+
     public string EditSummary
     {
         get
@@ -416,6 +428,20 @@ public sealed partial class ConvertViewModel : ObservableObject
     [ObservableProperty]
     public partial string? LastOutputFile { get; set; }
 
+    // Results strip (shown above the queue after a run)
+    [ObservableProperty]
+    public partial bool HasResults { get; set; }
+
+    [ObservableProperty]
+    public partial string ResultsSizeText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ResultsSavedText { get; set; } = "";
+
+    public bool HasNoResults => !HasResults;
+
+    partial void OnHasResultsChanged(bool value) => OnPropertyChanged(nameof(HasNoResults));
+
     public bool IsIdle => !IsBusy;
 
     public bool HasItems => Items.Count > 0;
@@ -531,6 +557,7 @@ public sealed partial class ConvertViewModel : ObservableObject
         Items.Clear();
         _paths.Clear();
         SummaryOpen = false;
+        HasResults = false;
         StatusText = "";
         ProgressValue = 0;
     }
@@ -557,6 +584,7 @@ public sealed partial class ConvertViewModel : ObservableObject
 
         IsBusy = true;
         SummaryOpen = false;
+        HasResults = false;
         ProgressValue = 0;
         var completed = 0;
         StatusText = $"Converting 0 of {items.Count}…";
@@ -613,8 +641,15 @@ public sealed partial class ConvertViewModel : ObservableObject
         StatusText = $"Finished in {elapsed.TotalSeconds:0.0} s";
 
         var parts = new List<string>();
+        HasResults = ok.Count > 0;
         if (ok.Count > 0)
         {
+            var delta = input - outputBytes;
+            var pct = input > 0 ? Math.Abs(delta) * 100.0 / input : 0;
+            ResultsSizeText = $"{Ui.FormatBytes(input)} → {Ui.FormatBytes(outputBytes)}";
+            ResultsSavedText = delta >= 0
+                ? $"Saved {Ui.FormatBytes(delta)} (−{pct:0}%)"
+                : $"Larger by {Ui.FormatBytes(-delta)} (+{pct:0}%)";
             var saved = input - outputBytes;
             parts.Add(saved >= 0
                 ? $"{Ui.FormatBytes(input)} → {Ui.FormatBytes(outputBytes)}, saved {Ui.FormatBytes(saved)} ({(input > 0 ? saved * 100.0 / input : 0):0}%)"

@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml;
 using Windows.Graphics;
+using WebPi.App.Helpers;
 using WebPi.App.ViewModels;
 using WebPi.Core.Metadata;
 
@@ -12,6 +13,7 @@ public sealed partial class MetadataWindow : Window
     private readonly ImageItemViewModel _item;
     private readonly ConvertViewModel _vm;
     private List<string> _allLines = [];
+    private string _group = "";
 
     public MetadataWindow(ImageItemViewModel item, ConvertViewModel vm)
     {
@@ -22,6 +24,8 @@ public sealed partial class MetadataWindow : Window
         AppWindow.Resize(new SizeInt32(1000, 720));
         Title = $"Metadata & alt text – {item.FileName}";
         TitleText.Text = item.FileName;
+        ThumbImage.Source = item.Thumbnail;
+        WindowTheme.Apply(this);
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -80,12 +84,36 @@ public sealed partial class MetadataWindow : Window
 
     private void OnFilterChanged(object sender, Microsoft.UI.Xaml.Controls.TextChangedEventArgs e) => ApplyFilter();
 
+    private void OnGroupChanged(Microsoft.UI.Xaml.Controls.SelectorBar sender, Microsoft.UI.Xaml.Controls.SelectorBarSelectionChangedEventArgs args)
+    {
+        // Fires during InitializeComponent, before the list exists.
+        if (TagList is null || FilterBox is null)
+        {
+            return;
+        }
+
+        var text = (sender.SelectedItem as Microsoft.UI.Xaml.Controls.SelectorBarItem)?.Text;
+        _group = text is null or "All" ? "" : text;
+        ApplyFilter();
+    }
+
     private void ApplyFilter()
     {
         var filter = FilterBox.Text.Trim();
-        TagList.ItemsSource = filter.Length == 0
-            ? _allLines
-            : _allLines.Where(l => l.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+        IEnumerable<string> lines = _allLines;
+        if (_group.Length > 0)
+        {
+            lines = lines.Where(l => l.StartsWith(_group, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (filter.Length > 0)
+        {
+            lines = lines.Where(l => l.Contains(filter, StringComparison.OrdinalIgnoreCase));
+        }
+
+        var shown = lines.ToList();
+        TagList.ItemsSource = shown;
+        CountText.Text = shown.Count == 1 ? "1 tag" : $"{shown.Count} tags";
     }
 
     private void OnUseFileName(object sender, RoutedEventArgs e) => AltBox.Text = AltTextHints.FromFileName(_item.Path);

@@ -5,12 +5,12 @@
     <LangVersion>latest</LangVersion>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
-    <Company>WebPi</Company>
-    <Product>WebPi</Product>
+    <Company>Contwist</Company>
+    <Product>Contwist</Product>
     <Version>0.1.0</Version>
   </PropertyGroup>
 
-  <!-- No .pdb files in release builds, so dist\ holds only WebPi.exe. -->
+  <!-- No .pdb files in release builds, so dist\ holds only Contwist.exe. -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <DebugType>None</DebugType>
   </PropertyGroup>

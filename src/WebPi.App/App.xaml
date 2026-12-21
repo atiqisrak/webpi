@@ -9,6 +9,19 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
 
+
+            <!-- Brand accent: Contwist lime & gray. Fills (buttons, toggles, sliders) are ink in Light and lime in Dark. -->
+            <Color x:Key="SystemAccentColor">#111111</Color>
+            <Color x:Key="SystemAccentColorLight1">#B8F233</Color>
+            <Color x:Key="SystemAccentColorLight2">#B8F233</Color>
+            <Color x:Key="SystemAccentColorLight3">#E9F7BD</Color>
+            <Color x:Key="SystemAccentColorDark1">#111111</Color>
+            <Color x:Key="SystemAccentColorDark2">#2A2A27</Color>
+            <Color x:Key="SystemAccentColorDark3">#3D3D38</Color>
+
+            <!-- Lime, used for progress fills and highlights (never for text on light surfaces) -->
+            <SolidColorBrush x:Key="WebPiLimeBrush" Color="#B8F233" />
+
             <!-- Section label used in the options panel -->
             <Style x:Key="SectionHeaderStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
                 <Setter Property="Margin" Value="0,0,0,8" />
@@ -16,12 +29,58 @@
 
             <!-- Rounded surface for panels and cards -->
             <Style x:Key="CardStyle" TargetType="Border">
-                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="Background" Value="{ThemeResource WebPiCardBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource WebPiCardStrokeBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="CornerRadius" Value="16" />
                 <Setter Property="Padding" Value="16" />
             </Style>
+
+            <!-- Small rounded label (format badge, edit summary, alt text status) -->
+            <Style x:Key="ChipStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource WebPiSoftAccentBrush}" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="9,3" />
+            </Style>
+
+            <!-- Pill-shaped buttons -->
+            <Style x:Key="PillButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Padding" Value="16,8" />
+            </Style>
+            <Style x:Key="AccentPillButtonStyle" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Padding" Value="18,9" />
+            </Style>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="WebPiCanvasBrush" Color="#E3E2DB" />
+                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#F3F2EE" />
+                    <SolidColorBrush x:Key="WebPiCardBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#E4E4DD" />
+                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#B9B9AE" />
+                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#E9F7BD" />
+                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#111111" />
+                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#55534C" />
+                    <SolidColorBrush x:Key="WebPiAmberBackgroundBrush" Color="#FFF0D9" />
+                    <SolidColorBrush x:Key="WebPiAmberTextBrush" Color="#A65B00" />
+                    <SolidColorBrush x:Key="WebPiGreenTextBrush" Color="#1D6F3B" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="WebPiCanvasBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="WebPiPanelBrush" Color="#1C1C1A" />
+                    <SolidColorBrush x:Key="WebPiCardBrush" Color="#262624" />
+                    <SolidColorBrush x:Key="WebPiCardStrokeBrush" Color="#363633" />
+                    <SolidColorBrush x:Key="WebPiDashBrush" Color="#55554E" />
+                    <SolidColorBrush x:Key="WebPiSoftAccentBrush" Color="#2F3A14" />
+                    <SolidColorBrush x:Key="WebPiAccentTextBrush" Color="#B8F233" />
+                    <SolidColorBrush x:Key="WebPiMutedTextBrush" Color="#A9A9A0" />
+                    <SolidColorBrush x:Key="WebPiAmberBackgroundBrush" Color="#4A3A1A" />
+                    <SolidColorBrush x:Key="WebPiAmberTextBrush" Color="#F2B64F" />
+                    <SolidColorBrush x:Key="WebPiGreenTextBrush" Color="#7FD6A0" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
