@@ -31,6 +31,32 @@ Online converters upload your photos to someone else's server, cap the batch siz
 - **One pass.** Resize, crop, rotate, watermark, strip private metadata and write alt text while converting, so each image is decoded and encoded once.
 - **Honest about trade-offs.** When a target format can't hold something (animation, alpha, alt text), Contwist tells you instead of dropping it silently.
 
+## See it work
+
+<div align="center">
+
+<img src="docs/assets/queue.png" alt="Contwist with six photos queued for AVIF, the Edits tab open with resize and a text watermark, and a live size estimate of 11.3 MB down to about 0.8 MB" width="920" />
+
+<sub>Queue photos, pick a format and edits, and see the estimated size before converting.</sub>
+
+<br/><br/>
+
+<img src="docs/assets/results.png" alt="Results screen: six images converted to AVIF, 93% smaller, with a before and after slider and the options used" width="920" />
+
+<sub>Results show what you saved, a before/after slider and exactly what was applied.</sub>
+
+<br/><br/>
+
+<img src="docs/assets/metadata.png" alt="Metadata and alt text window: alt text fields on the left, EXIF, GPS, IPTC, XMP and ICC tags on the right" width="760" />
+
+<sub>See what a photo reveals, and write alt text that is saved into the converted file.</sub>
+
+<br/><br/>
+
+<img src="docs/assets/start.png" alt="Contwist start screen: a drop zone for images and folders and a format picker" width="920" />
+
+</div>
+
 ## Features
 
 | | |
