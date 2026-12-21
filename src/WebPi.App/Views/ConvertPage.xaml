@@ -133,139 +133,173 @@
             </Grid>
 
             <!-- The queue: one card per image -->
-            <ListView
-                x:Name="ImageGrid"
-                AutomationProperties.Name="Images to convert"
-                Visibility="{x:Bind h:Ui.Visible(ViewModel.HasItems), Mode=OneWay}"
-                ItemsSource="{x:Bind ViewModel.Items}"
-                SelectionMode="Extended"
-                SelectionChanged="OnSelectionChanged"
-                IsItemClickEnabled="False"
-                ContainerContentChanging="OnContainerContentChanging"
-                KeyDown="OnGridKeyDown"
-                Padding="0,0,0,24">
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        <Setter Property="Margin" Value="0,0,0,8" />
-                        <Setter Property="Padding" Value="0" />
-                        <Setter Property="MinHeight" Value="0" />
-                        <Setter Property="CornerRadius" Value="16" />
-                    </Style>
-                </ListView.ItemContainerStyle>
-                <ListView.ContextFlyout>
-                    <MenuFlyout Opening="OnItemMenuOpening">
-                        <MenuFlyoutItem x:Name="OpenOutputItem" Text="Show converted file" Click="OnShowOutput">
-                            <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B7;" /></MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
-                        <MenuFlyoutItem Text="Compare before / after" Click="OnCompareMenu">
-                            <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8A1;" /></MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
-                        <MenuFlyoutItem Text="Metadata &amp; alt text…" Click="OnMetadataMenu">
-                            <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE946;" /></MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
-                        <MenuFlyoutItem Text="Show original" Click="OnShowOriginal">
-                            <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE838;" /></MenuFlyoutItem.Icon>
-                        </MenuFlyoutItem>
-                        <MenuFlyoutSeparator />
-                        <MenuFlyoutItem Text="Remove from list" Click="OnRemoveSelected">
-                            <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE711;" /></MenuFlyoutItem.Icon>
-                            <MenuFlyoutItem.KeyboardAccelerators>
-                                <KeyboardAccelerator Key="Delete" IsEnabled="False" />
-                            </MenuFlyoutItem.KeyboardAccelerators>
-                        </MenuFlyoutItem>
-                    </MenuFlyout>
-                </ListView.ContextFlyout>
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ImageItemViewModel">
-                        <Grid MinHeight="68" Padding="10" ColumnSpacing="14" CornerRadius="16"
-                              AutomationProperties.Name="{x:Bind FileName}"
-                              Background="{ThemeResource WebPiCardBrush}"
-                              BorderBrush="{ThemeResource WebPiCardStrokeBrush}" BorderThickness="1"
-                              ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <!-- Thumbnail -->
-                            <Grid Width="64" Height="52" CornerRadius="10" Background="{ThemeResource WebPiSoftAccentBrush}">
-                                <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
-                                <ProgressRing IsActive="{x:Bind IsLoadingThumbnail, Mode=OneWay}" Width="20" Height="20" />
-                                <FontIcon Glyph="&#xE91B;" FontSize="22" Opacity="0.4"
-                                          Visibility="{x:Bind h:Ui.Visible(PreviewFailed), Mode=OneWay}" />
-                                <Grid Background="#66000000" Visibility="{x:Bind h:Ui.Visible(IsConverting), Mode=OneWay}">
-                                    <ProgressRing IsActive="{x:Bind IsConverting, Mode=OneWay}" Width="22" Height="22" Foreground="White" />
-                                </Grid>
-                            </Grid>
-
-                            <!-- Name and status line -->
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                                <TextBlock Text="{x:Bind FileName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource WebPiMutedTextBrush}" />
-                                    <TextBlock Text="· Alt text added" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
-                                               Foreground="{ThemeResource WebPiGreenTextBrush}"
-                                               Visibility="{x:Bind h:Ui.Visible(HasAltText), Mode=OneWay}" />
-                                    <TextBlock Text="· No alt text" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
-                                               Foreground="{ThemeResource WebPiAmberTextBrush}"
-                                               Visibility="{x:Bind h:Ui.Collapsed(HasAltText), Mode=OneWay}" />
-                                    <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                               FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                               Visibility="{x:Bind h:Ui.Visible(IsDone), Mode=OneWay}" />
-                                    <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                               FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                               Visibility="{x:Bind h:Ui.Visible(IsFailed), Mode=OneWay}" />
-                                    <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource WebPiMutedTextBrush}"
-                                               Visibility="{x:Bind h:Ui.Visible(IsSkipped), Mode=OneWay}" />
-                                    <FontIcon Glyph="&#xE7BA;" FontSize="11" VerticalAlignment="Center"
-                                              Foreground="{ThemeResource SystemFillColorCautionBrush}"
-                                              Visibility="{x:Bind h:Ui.Visible(HasWarning), Mode=OneWay}" />
-                                </StackPanel>
-                            </StackPanel>
-
-                            <!-- Source format -->
-                            <Border Grid.Column="2" Style="{StaticResource ChipStyle}" VerticalAlignment="Center">
-                                <TextBlock Text="{x:Bind FormatLabel}" FontSize="11" FontWeight="SemiBold"
-                                           Foreground="{ThemeResource WebPiAccentTextBrush}" />
+            <!-- Summary strip + results -->
+            <Grid x:Name="QueueArea" RowSpacing="10" Visibility="{x:Bind h:Ui.Visible(ViewModel.HasItems), Mode=OneWay}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Style="{StaticResource CardStyle}" Padding="16,10">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind ViewModel.QueueSummary, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <!-- Before a run: the live estimate -->
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   Foreground="{ThemeResource WebPiMutedTextBrush}"
+                                   Text="{x:Bind ViewModel.EstimateText, Mode=OneWay}"
+                                   Visibility="{x:Bind h:Ui.Visible(ViewModel.HasNoResults), Mode=OneWay}" />
+                        <!-- After a run: before → after and how much was saved -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"
+                                    Visibility="{x:Bind h:Ui.Visible(ViewModel.HasResults), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.ResultsSizeText, Mode=OneWay}" VerticalAlignment="Center"
+                                       Foreground="{ThemeResource WebPiMutedTextBrush}" />
+                            <Border CornerRadius="10" Padding="10,3" Background="{StaticResource WebPiLimeBrush}">
+                                <TextBlock Text="{x:Bind ViewModel.ResultsSavedText, Mode=OneWay}" FontSize="12" FontWeight="SemiBold" Foreground="#111111" />
                             </Border>
+                        </StackPanel>
+                        <Button Grid.Column="2" Style="{StaticResource PillButtonStyle}" Command="{x:Bind ViewModel.OpenOutputFolderCommand}"
+                                Padding="14,5" Content="Open folder"
+                                Visibility="{x:Bind h:Ui.Visible(ViewModel.HasResults), Mode=OneWay}" />
+                    </Grid>
+                </Border>
+                <ListView
+                    Grid.Row="1"
+                    x:Name="ImageGrid"
+                    AutomationProperties.Name="Images to convert"
+                    ItemsSource="{x:Bind ViewModel.Items}"
+                    SelectionMode="Extended"
+                    SelectionChanged="OnSelectionChanged"
+                    IsItemClickEnabled="False"
+                    ContainerContentChanging="OnContainerContentChanging"
+                    KeyDown="OnGridKeyDown"
+                    Padding="0,0,0,24">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Margin" Value="0,0,0,8" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                            <Setter Property="CornerRadius" Value="16" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ContextFlyout>
+                        <MenuFlyout Opening="OnItemMenuOpening">
+                            <MenuFlyoutItem x:Name="OpenOutputItem" Text="Show converted file" Click="OnShowOutput">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B7;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Compare before / after" Click="OnCompareMenu">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8A1;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Metadata &amp; alt text…" Click="OnMetadataMenu">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE946;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Show original" Click="OnShowOriginal">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE838;" /></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Text="Remove from list" Click="OnRemoveSelected">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE711;" /></MenuFlyoutItem.Icon>
+                                <MenuFlyoutItem.KeyboardAccelerators>
+                                    <KeyboardAccelerator Key="Delete" IsEnabled="False" />
+                                </MenuFlyoutItem.KeyboardAccelerators>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </ListView.ContextFlyout>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ImageItemViewModel">
+                            <Grid MinHeight="68" Padding="10" ColumnSpacing="14" CornerRadius="16"
+                                  AutomationProperties.Name="{x:Bind FileName}"
+                                  Background="{ThemeResource WebPiCardBrush}"
+                                  BorderBrush="{ThemeResource WebPiCardStrokeBrush}" BorderThickness="1"
+                                  ToolTipService.ToolTip="{x:Bind Tooltip, Mode=OneWay}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                            <!-- Status badges -->
-                            <Grid Grid.Column="3" Width="28" Height="28" VerticalAlignment="Center">
-                                <Border CornerRadius="14" Background="{ThemeResource SystemFillColorSuccessBrush}"
-                                        Visibility="{x:Bind h:Ui.Visible(IsDone), Mode=OneWay}">
-                                    <FontIcon Glyph="&#xE73E;" FontSize="13" Foreground="White" />
+                                <!-- Thumbnail -->
+                                <Grid Width="64" Height="52" CornerRadius="10" Background="{ThemeResource WebPiSoftAccentBrush}">
+                                    <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
+                                    <ProgressRing IsActive="{x:Bind IsLoadingThumbnail, Mode=OneWay}" Width="20" Height="20" />
+                                    <FontIcon Glyph="&#xE91B;" FontSize="22" Opacity="0.4"
+                                              Visibility="{x:Bind h:Ui.Visible(PreviewFailed), Mode=OneWay}" />
+                                    <Grid Background="#66000000" Visibility="{x:Bind h:Ui.Visible(IsConverting), Mode=OneWay}">
+                                        <ProgressRing IsActive="{x:Bind IsConverting, Mode=OneWay}" Width="22" Height="22" Foreground="White" />
+                                    </Grid>
+                                </Grid>
+
+                                <!-- Name and status line -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{x:Bind FileName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{x:Bind Subtitle, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource WebPiMutedTextBrush}" />
+                                        <TextBlock Text="· Alt text added" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource WebPiGreenTextBrush}"
+                                                   Visibility="{x:Bind h:Ui.Visible(HasAltText), Mode=OneWay}" />
+                                        <TextBlock Text="· No alt text" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource WebPiAmberTextBrush}"
+                                                   Visibility="{x:Bind h:Ui.Collapsed(HasAltText), Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                   FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                                   Visibility="{x:Bind h:Ui.Visible(IsDone), Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                   FontWeight="SemiBold" Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                                   Visibility="{x:Bind h:Ui.Visible(IsFailed), Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind ResultText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource WebPiMutedTextBrush}"
+                                                   Visibility="{x:Bind h:Ui.Visible(IsSkipped), Mode=OneWay}" />
+                                        <FontIcon Glyph="&#xE7BA;" FontSize="11" VerticalAlignment="Center"
+                                                  Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                                  Visibility="{x:Bind h:Ui.Visible(HasWarning), Mode=OneWay}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Source format -->
+                                <Border Grid.Column="2" Style="{StaticResource ChipStyle}" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind FormatLabel}" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{ThemeResource WebPiAccentTextBrush}" />
                                 </Border>
-                                <Border CornerRadius="14" Background="{ThemeResource SystemFillColorCriticalBrush}"
-                                        Visibility="{x:Bind h:Ui.Visible(IsFailed), Mode=OneWay}">
-                                    <FontIcon Glyph="&#xE711;" FontSize="12" Foreground="White" />
-                                </Border>
-                                <Border CornerRadius="14" Background="{ThemeResource SystemFillColorNeutralBrush}"
-                                        Visibility="{x:Bind h:Ui.Visible(IsSkipped), Mode=OneWay}">
-                                    <FontIcon Glyph="&#xE738;" FontSize="12" Foreground="White" />
-                                </Border>
-                                <Border CornerRadius="14" Background="{ThemeResource WebPiSoftAccentBrush}"
-                                        Visibility="{x:Bind h:Ui.Visible(IsQueued), Mode=OneWay}">
-                                    <FontIcon Glyph="&#xE823;" FontSize="13" Foreground="{ThemeResource WebPiAccentTextBrush}" />
-                                </Border>
+
+                                <!-- Status badges -->
+                                <Grid Grid.Column="3" Width="28" Height="28" VerticalAlignment="Center">
+                                    <Border CornerRadius="14" Background="{ThemeResource SystemFillColorSuccessBrush}"
+                                            Visibility="{x:Bind h:Ui.Visible(IsDone), Mode=OneWay}">
+                                        <FontIcon Glyph="&#xE73E;" FontSize="13" Foreground="White" />
+                                    </Border>
+                                    <Border CornerRadius="14" Background="{ThemeResource SystemFillColorCriticalBrush}"
+                                            Visibility="{x:Bind h:Ui.Visible(IsFailed), Mode=OneWay}">
+                                        <FontIcon Glyph="&#xE711;" FontSize="12" Foreground="White" />
+                                    </Border>
+                                    <Border CornerRadius="14" Background="{ThemeResource SystemFillColorNeutralBrush}"
+                                            Visibility="{x:Bind h:Ui.Visible(IsSkipped), Mode=OneWay}">
+                                        <FontIcon Glyph="&#xE738;" FontSize="12" Foreground="White" />
+                                    </Border>
+                                    <Border CornerRadius="14" Background="{ThemeResource WebPiSoftAccentBrush}"
+                                            Visibility="{x:Bind h:Ui.Visible(IsQueued), Mode=OneWay}">
+                                        <FontIcon Glyph="&#xE823;" FontSize="13" Foreground="{ThemeResource WebPiAccentTextBrush}" />
+                                    </Border>
+                                </Grid>
+
+                                <!-- Options for this image (same menu as right-click) -->
+                                <Button Grid.Column="4" Click="OnRowMoreClick" VerticalAlignment="Center"
+                                        Background="Transparent" BorderThickness="0" CornerRadius="16" Padding="8"
+                                        AutomationProperties.Name="More actions"
+                                        ToolTipService.ToolTip="More actions: compare, metadata &amp; alt text, remove">
+                                    <FontIcon Glyph="&#xE712;" FontSize="16" />
+                                </Button>
                             </Grid>
-
-                            <!-- Options for this image (same menu as right-click) -->
-                            <Button Grid.Column="4" Click="OnRowMoreClick" VerticalAlignment="Center"
-                                    Background="Transparent" BorderThickness="0" CornerRadius="16" Padding="8"
-                                    AutomationProperties.Name="More actions"
-                                    ToolTipService.ToolTip="More actions: compare, metadata &amp; alt text, remove">
-                                <FontIcon Glyph="&#xE712;" FontSize="16" />
-                            </Button>
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
 
             <!-- Drag-over highlight -->
             <Grid x:Name="DragOverlay" Visibility="Collapsed" IsHitTestVisible="False">
@@ -319,9 +353,9 @@
                                 </GridView.ItemContainerStyle>
                                 <GridView.ItemTemplate>
                                     <DataTemplate x:DataType="vm:FormatTileViewModel">
-                                        <Grid Width="60" Height="52" CornerRadius="6" Background="{x:Bind TintBrush}" AutomationProperties.Name="{x:Bind Format.DisplayName}"
+                                        <Grid Width="60" Height="52" CornerRadius="10" Background="{ThemeResource WebPiPanelBrush}" BorderBrush="{ThemeResource WebPiCardStrokeBrush}" BorderThickness="1" AutomationProperties.Name="{x:Bind Format.DisplayName}"
                                               ToolTipService.ToolTip="{x:Bind Tooltip}">
-                                            <Rectangle Height="3" VerticalAlignment="Top" Fill="{x:Bind AccentBrush}" />
+                                            <Rectangle Height="3" Margin="10,0" VerticalAlignment="Top" RadiusX="1.5" RadiusY="1.5" Fill="{x:Bind AccentBrush}" />
                                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,3,0,0">
                                                 <TextBlock Text="{x:Bind Label}" FontWeight="SemiBold" FontSize="13"
                                                            HorizontalAlignment="Center" />
