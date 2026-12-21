@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="WebPi.App.Views.MetadataWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="20" ColumnSpacing="24" Loaded="OnLoaded">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" MinWidth="320" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Margin="0,0,0,16">
+            <TextBlock x:Name="TitleText" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock x:Name="NoteText" Opacity="0.7" TextWrapping="Wrap"
+                       Text="Alt text is saved into the converted file (XMP). Formats like BMP can't store it." />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12" Padding="0,0,12,0">
+                <TextBox x:Name="AltBox" Header="Alt text (short, for screen readers)" TextWrapping="Wrap"
+                         AcceptsReturn="False" TextChanged="OnAltChanged" />
+                <TextBlock x:Name="HintText" Opacity="0.8" TextWrapping="Wrap" />
+                <TextBox x:Name="LongBox" Header="Long description (optional)" TextWrapping="Wrap"
+                         AcceptsReturn="True" MinHeight="80" />
+                <TextBox x:Name="TitleBox" Header="Title" />
+                <TextBox x:Name="CreatorBox" Header="Author" />
+                <TextBox x:Name="CopyrightBox" Header="Copyright" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Use file name" Click="OnUseFileName" />
+                    <Button Content="Fill empty alt text for all images" Click="OnFillAll" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Save" Style="{StaticResource AccentButtonStyle}" Click="OnSave" />
+                    <Button Content="Cancel" Click="OnCancel" />
+                </StackPanel>
+                <TextBlock x:Name="StatusText" Opacity="0.8" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="1" Grid.Column="1" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Metadata in the original file" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBox x:Name="FilterBox" PlaceholderText="Filter tags…" Grid.Row="1" TextChanged="OnFilterChanged" />
+            <ProgressRing x:Name="Busy" Grid.Row="2" IsActive="True" Width="32" Height="32"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <ListView x:Name="TagList" Grid.Row="2" SelectionMode="None" Visibility="Collapsed">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{x:Bind}" TextWrapping="Wrap" IsTextSelectionEnabled="True" FontFamily="Consolas" FontSize="12" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </Grid>
+</Window>
