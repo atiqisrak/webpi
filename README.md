@@ -35,25 +35,9 @@ Online converters upload your photos to someone else's server, cap the batch siz
 
 <div align="center">
 
-<img src="docs/assets/queue.png" alt="Contwist with six photos queued for AVIF, the Edits tab open with resize and a text watermark, and a live size estimate of 11.3 MB down to about 0.8 MB" width="920" />
+<img src="docs/assets/hero.jpg" alt="Contwist: 20.3 MB of photos become 3.4 MB, offline" width="920" />
 
-<sub>Queue photos, pick a format and edits, and see the estimated size before converting.</sub>
-
-<br/><br/>
-
-<img src="docs/assets/results.png" alt="Results screen: six images converted to AVIF, 93% smaller, with a before and after slider and the options used" width="920" />
-
-<sub>Results show what you saved, a before/after slider and exactly what was applied.</sub>
-
-<br/><br/>
-
-<img src="docs/assets/metadata.png" alt="Metadata and alt text window: alt text fields on the left, EXIF, GPS, IPTC, XMP and ICC tags on the right" width="760" />
-
-<sub>See what a photo reveals, and write alt text that is saved into the converted file.</sub>
-
-<br/><br/>
-
-<img src="docs/assets/start.png" alt="Contwist start screen: a drop zone for images and folders and a format picker" width="920" />
+<sub>Eight photos, JPG to WebP at quality 85, same dimensions: 20.3 MB down to 3.4 MB.</sub>
 
 </div>
 
@@ -61,7 +45,7 @@ Online converters upload your photos to someone else's server, cap the batch siz
 
 | | |
 |---|---|
-| **30+ formats** | Reads JPG, PNG, WebP, HEIC, AVIF, RAW, PSD, SVG, TIFF, ICO and more. Writes JPG, PNG, WebP, GIF, AVIF, JPEG XL, JPEG 2000, TIFF, PSD, PDF, ICO, BMP, TGA, DDS, EXR, QOI and others. |
+| **40 formats** | Opens 40: JPG, PNG, WebP, HEIC, AVIF, camera RAW, PSD, SVG, TIFF, ICO and more. HEIC and RAW open but can't be saved. Saves to 19: JPG, PNG, WebP, GIF, AVIF, JPEG XL, JPEG 2000, TIFF, PSD, PDF, ICO, BMP, TGA, DDS, EXR, QOI and others. |
 | **Drag, drop, paste** | Drop files or folders, use the pickers, or paste a screenshot with `Ctrl+V`. |
 | **Live size estimate** | A debounced estimate follows the format, quality and edits you choose, so you can tune before converting. |
 | **Before / after** | A draggable split view with zoom shows the converted result next to the original. |
@@ -77,7 +61,11 @@ Online converters upload your photos to someone else's server, cap the batch siz
 
 Contwist is in beta and runs on Windows 10 (2004) or later, 64-bit.
 
-Releases will be published on the [Releases page](https://github.com/atiqisrak/webpi/releases) as a single-file portable zip and an installer. Until then, [build it from source](#build-from-source). The installer and the executable are not code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info, then Run anyway**.
+1. Open the [latest release](https://github.com/atiqisrak/webpi/releases/latest).
+2. Download the installer, or the portable zip if you would rather not install anything.
+3. The app is not code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info, then Run anyway**.
+
+Each release lists SHA-256 checksums, so you can check that your download is intact.
 
 ## Build from source
 

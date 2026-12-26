@@ -4,6 +4,8 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 - Alt text and metadata: a window to inspect EXIF, IPTC, XMP and ICC tags and edit alt text, long description, title, author and copyright, written into the converted file (XMP, mirrored to EXIF). Alt text hints, prefill from file names, and a warning when the target format can't store it.
 - Edits: resize (percent, width, height, fit, exact), crop to a ratio, rotate, flip, grayscale, sRGB conversion, text and image watermarks.
@@ -18,4 +20,4 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 ## [0.1.0]
 
 ### Added
-- Offline batch image converter: 30+ input formats, format-aware options, naming templates, conflict handling and parallel conversion.
+- Offline batch image converter: 40 input formats, format-aware options, naming templates, conflict handling and parallel conversion.
