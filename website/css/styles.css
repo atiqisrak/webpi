@@ -121,7 +121,7 @@ section{position:relative}
 .limit{position:relative;margin-top:14px;height:74px}
 .limit .big{position:absolute;left:0;top:6px;height:26px;width:100%;border-radius:10px;background:#d9d4cf;overflow:hidden}
 .limit .big i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
-.limit .small{position:absolute;left:0;top:42px;height:26px;width:8%;border-radius:10px;background:var(--orange);transform-origin:left;transition:transform 1.2s var(--ease) .5s}
+.limit .small{position:absolute;left:0;top:42px;height:26px;width:16%;border-radius:10px;background:var(--orange);transform-origin:left;transition:transform 1.2s var(--ease) .5s}
 .js .limit .big i,.js .limit .small{transform:scaleX(0)}
 .in .limit .big i,.in .limit .small,.limit.in .big i,.limit.in .small{transform:none}
 .limit .line{position:absolute;left:78%;top:0;bottom:0;border-left:2px dashed #000}

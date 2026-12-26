@@ -1,6 +1,6 @@
 # Contwist (WebPi)
 
-> Free, offline batch image converter and compressor for Windows. Convert whole folders of JPG, PNG, WebP, HEIC, AVIF, RAW, PSD, SVG, and 40+ formats in one pass — no uploads, no accounts, and no telemetry.
+> Free, offline batch image converter and compressor for Windows. Opens 40 formats, including JPG, PNG, WebP, HEIC, AVIF, RAW, PSD and SVG, and saves to 19, in one pass — no uploads, no accounts, and no telemetry.
 
 ## Core Links
 - [Website](https://contwist.atiqisrak.space/): Overview, before/after comparison, supported formats, and FAQ.
@@ -8,7 +8,7 @@
 - [Author](https://atiqisrak.space): Built by Atiq Israk.
 
 ## Key Capabilities
-- Batch-converts 40+ image formats offline on Windows 10/11.
-- Edits while converting: resize, crop, rotate/flip, color adjustments, and watermarking.
+- Opens 40 image formats and saves to 19, offline, on Windows 10 and 11. HEIC and camera RAW are read only.
+- Edits while converting: resize, crop, rotate/flip, black and white, and watermarking.
 - Embeds alt text, title, and copyright metadata where supported.
 - Saves each format into configurable subfolders with filename templates.
