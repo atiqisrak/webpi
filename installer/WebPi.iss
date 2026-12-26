@@ -1,9 +1,9 @@
 ; Inno Setup script for Contwist. Built by build.ps1 — or by hand:
-;   ISCC.exe /DAppVersion=0.1.0 installer\WebPi.iss
+;   ISCC.exe /DAppVersion=0.2.0 installer\WebPi.iss
 ; Expects the single-file release at dist\Contwist.exe.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 
 [Setup]

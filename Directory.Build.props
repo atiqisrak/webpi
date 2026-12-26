@@ -7,7 +7,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <Company>Contwist</Company>
     <Product>Contwist</Product>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
 
   <!-- No .pdb files in release builds, so dist\ holds only Contwist.exe. -->
